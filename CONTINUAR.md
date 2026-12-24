@@ -55,7 +55,7 @@ Se o domínio mudar, atualize também a URL de callback: ela precisa ser igual �
 - **Slides sem dados somem,** e quem teve um ano parado recebe textos gentis, não zeros.
 - **Janeiro** ainda mostra o ano anterior (`src/lib/retro.ts`).
 - **Marca.** O nome é "GitHub Wrapped", escolhido em 24/12/2026. Sem logo do Spotify nem do GitHub, e com o aviso de projeto independente na página inicial.
-- **Logo.** O rosto de um gatinho, em referência ao GitHub, mas sem imitar o Octocat, que é marca registrada. Não usar a coruja como logo: ela lembra o Duolingo. Como mascote, ela continua. A imagem do link (`src/app/opengraph-image.png`) também mostra o gatinho e não é gerada por `npm run icons`: se a logo mudar, refaça-a.
+- **Logo.** O rosto de um gatinho, em referência ao GitHub, mas sem imitar o Octocat, que é marca registrada. Não usar a coruja como logo: ela lembra o Duolingo. Como mascote, ela continua, inclusive na página inicial e na imagem do link (`src/app/opengraph-image.png`).
 - **Licença.** MIT.
 - **Textos** em português do Brasil, sem gênero presumido.
 
