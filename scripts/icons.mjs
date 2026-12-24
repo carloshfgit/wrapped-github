@@ -1,25 +1,25 @@
-// Gera a logo (o rosto da coruja) para a aba e para a tela inicial do iPhone: npm run icons
+// Gera a logo (o rosto de um gatinho) para a aba e para a tela inicial do iPhone: npm run icons
 import { writeFileSync } from "node:fs";
 import { crc32, deflateSync } from "node:zlib";
 
 const BACKGROUND = "#ff6a3d";
-const COLORS = { A: "#4a1233", W: "#ffffff", K: "#1c0d14", O: "#ffd93b" };
+const COLORS = { A: "#4a1233", W: "#ffffff", K: "#1c0d14", P: "#ff8fcb", G: "#d6f24a" };
 // 16×16: em 16, 32 e 48 px, cada quadrado cai em pixels inteiros e a borda fica nítida.
 const ROWS = [
   "................",
+  ".A............A.",
   ".AA..........AA.",
-  ".AAA........AAA.",
+  ".APA........APA.",
+  ".APPAAAAAAAAPPA.",
   ".AAAAAAAAAAAAAA.",
-  ".AAWWWAAAAWWWAA.",
-  ".AWWWWWAAWWWWWA.",
-  ".AWWWWWAAWWWWWA.",
-  ".AWWKKWAAWKKWWA.",
-  ".AWWKKWOOWKKWWA.",
-  ".AWWWWWOOWWWWWA.",
-  ".AAWWWAOOAWWWAA.",
+  ".AAGGGAAAAGGGAA.",
+  ".AGGKGGAAGGKGGA.",
+  ".AGGKGGAAGGKGGA.",
+  ".AAGKGAAAAGKGAA.",
   ".AAAAAAAAAAAAAA.",
-  ".AAAAAAAAAAAAAA.",
-  "..AAAAAAAAAAAA..",
+  ".AAAAAAPPAAAAAA.",
+  ".AAAAWWAAWWAAAA.",
+  "..AAAAWWWWAAAA..",
   "...AAAAAAAAAA...",
   "................",
 ];

@@ -26,8 +26,7 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 ## Próximos passos
 
 1. [ ] Testar em um iPhone de verdade: toque, deslize, pausa, cor até o topo, ícone na tela inicial e o botão "Compartilhar" do card (devem chegar a imagem e o link).
-2. [ ] Escolher uma licença. Sem ela, outras pessoas podem ler o código, mas não têm permissão para reutilizá-lo.
-3. [ ] Conferir com uma conta real os outros números, além do total: sequência, horários, linguagens e repositórios.
+2. [ ] Conferir com uma conta real os outros números, além do total: sequência, horários, linguagens e repositórios.
 
 ## Configuração do site
 
@@ -56,6 +55,8 @@ Se o domínio mudar, atualize também a URL de callback: ela precisa ser igual �
 - **Slides sem dados somem,** e quem teve um ano parado recebe textos gentis, não zeros.
 - **Janeiro** ainda mostra o ano anterior (`src/lib/retro.ts`).
 - **Marca.** O nome é "GitHub Wrapped", escolhido em 24/12/2026. Sem logo do Spotify nem do GitHub, e com o aviso de projeto independente na página inicial.
+- **Logo.** O rosto de um gatinho, em referência ao GitHub, mas sem imitar o Octocat, que é marca registrada. Não usar a coruja como logo: ela lembra o Duolingo. Como mascote, ela continua.
+- **Licença.** MIT.
 - **Textos** em português do Brasil, sem gênero presumido.
 
 ## Limites conhecidos

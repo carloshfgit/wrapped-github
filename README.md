@@ -1,4 +1,4 @@
-<img src="src/app/apple-icon.png" width="88" alt="Logo: o rosto de uma coruja em pixels">
+<img src="src/app/apple-icon.png" width="88" alt="Logo: o rosto de um gatinho em pixels">
 
 # GitHub Wrapped
 
@@ -32,7 +32,7 @@ No fim, dá para baixar ou compartilhar um card, no formato de stories ou de pos
 2. Toque para avançar, segure para pausar ou deslize para voltar. No computador, use as setas do teclado.
 3. Na última tela, toque em **Criar card**.
 
-No iPhone, abra o site no Safari e use **Compartilhar → Adicionar à Tela de Início** para ter a coruja entre os seus aplicativos.
+No iPhone, abra o site no Safari e use **Compartilhar → Adicionar à Tela de Início** para ter o gatinho entre os seus aplicativos.
 
 ## Sua privacidade
 
@@ -99,6 +99,10 @@ Um OAuth App tem um só endereço de callback. Para publicar a sua versão, crie
 | `src/auth.ts`, `src/app/api` | login e a rota que monta a retrospectiva |
 
 Para criar um slide, acrescente um item em `src/story/slides.ts`. A função `picture(w, h)` precisa devolver um quadrado por dia do ano, e os testes cobram isso.
+
+## Licença
+
+[MIT](LICENSE): você pode usar, modificar e distribuir o código, desde que mantenha o aviso de autoria.
 
 ---
 
