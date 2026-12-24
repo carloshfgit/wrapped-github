@@ -10,7 +10,19 @@ import { SPRITES } from "@/story/sprites";
 const CAST = [SPRITES.coruja, SPRITES.lince, SPRITES.maratona, SPRITES.nomade, SPRITES.madrugada, SPRITES.broto];
 const HOLD_MS = 3200;
 
-export function Home() {
+export interface Account {
+  /** null: ninguém entrou ainda. */
+  login: string | null;
+  /** A última tentativa de entrar não deu certo. */
+  failed: boolean;
+  enter: () => Promise<void>;
+  leave: () => Promise<void>;
+}
+
+const primary = "inline-flex min-h-13 items-center px-6 text-[18px] font-bold";
+
+/** Sem `account`, a página mostra só a demo. */
+export function Home({ account }: { account?: Account }) {
   const reduced = useReducedMotion();
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<SquareEngine | null>(null);
@@ -66,6 +78,34 @@ export function Home() {
             365 quadrados, um por dia, se reorganizam para mostrar seus commits, sua melhor sequência, seu horário e a
             figura que combina com o seu ano.
           </p>
+          {account && (
+            <div className="mt-6">
+              {account.failed && !account.login && (
+                <p role="alert" className="mb-3 text-[16px] font-bold">
+                  O login não foi concluído. Tente de novo.
+                </p>
+              )}
+              {account.login ? (
+                <form action={account.leave} className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <a href="/retrospectiva" className={primary} style={{ background: sprite.ink, color: sprite.background }}>
+                    Ver a minha retrospectiva
+                  </a>
+                  <button type="submit" className="min-h-11 text-[16px] font-semibold underline underline-offset-4">
+                    Sair de @{account.login}
+                  </button>
+                </form>
+              ) : (
+                <form action={account.enter}>
+                  <button type="submit" className={primary} style={{ background: sprite.ink, color: sprite.background }}>
+                    Entrar com GitHub
+                  </button>
+                  <p className="mt-2 max-w-[46ch] text-[15px] leading-snug">
+                    Pedimos só a leitura do seu perfil. Não acessamos código privado e não guardamos os seus dados.
+                  </p>
+                </form>
+              )}
+            </div>
+          )}
           <h2 className="mt-8 text-[17px] font-bold">Veja com uma pessoa de exemplo</h2>
           <ul className="mt-2 max-w-[480px] border-t-2 border-current">
             {PERSONAS.map((p) => (

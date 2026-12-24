@@ -1,9 +1,11 @@
 "use client";
 
 import { MotionConfig, useReducedMotion } from "motion/react";
-import { type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
+import { type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { YearStats } from "@/lib/stats/types";
 import { SquareEngine } from "@/story/engine";
-import type { Slide } from "@/story/slides";
+import { buildSlides } from "@/story/slides";
+import { CardDialog, type SaveFile } from "./CardDialog";
 import { SlideView } from "./SlideView";
 
 const SLIDE_MS = 8000;
@@ -12,7 +14,16 @@ const SWIPE_PX = 45;
 
 const iconButton = "grid size-11 place-items-center";
 
-export function Stories({ slides, note, onClose }: { slides: Slide[]; note?: string; onClose: () => void }) {
+interface Props {
+  stats: YearStats;
+  note?: string;
+  saveFile?: SaveFile;
+  onClose: () => void;
+}
+
+export function Stories({ stats, note, saveFile, onClose }: Props) {
+  const slides = useMemo(() => buildSlides(stats), [stats]);
+  const [cardOpen, setCardOpen] = useState(false);
   const reduced = useReducedMotion() ?? false;
   const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
@@ -71,7 +82,7 @@ export function Stories({ slides, note, onClose }: { slides: Slide[]; note?: str
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (cardOpen || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "ArrowRight") go(index + 1);
       else if (e.key === "ArrowLeft") go(index - 1);
       else if (e.key === "Escape") onClose();
@@ -82,7 +93,7 @@ export function Stories({ slides, note, onClose }: { slides: Slide[]; note?: str
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [index, paused, go, onClose]);
+  }, [index, paused, cardOpen, go, onClose]);
 
   const onPointerDown = (e: PointerEvent) => {
     if (e.button !== 0 || (e.target as Element).closest("button, a")) return;
@@ -167,7 +178,7 @@ export function Stories({ slides, note, onClose }: { slides: Slide[]; note?: str
               stage={stage}
               announce={paused}
               reduced={reduced}
-              onRestart={index === last ? () => go(0) : undefined}
+              finale={index === last ? { restart: () => go(0), openCard: () => setCardOpen(true) } : undefined}
             />
           )}
         </section>
@@ -188,6 +199,7 @@ export function Stories({ slides, note, onClose }: { slides: Slide[]; note?: str
           </button>
         ))}
       </main>
+      {cardOpen && <CardDialog stats={stats} saveFile={saveFile} onClose={() => setCardOpen(false)} />}
     </MotionConfig>
   );
 }

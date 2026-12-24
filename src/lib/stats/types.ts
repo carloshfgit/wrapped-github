@@ -19,7 +19,7 @@ export type ArchetypeId =
 export interface Archetype {
   id: ArchetypeId;
   name: string;
-  /** Uma frase com o dado que levou a este resultado. */
+  /** O dado que levou a este resultado. Sem "você": a frase também vai no card, lido por outras pessoas. */
   reason: string;
 }
 

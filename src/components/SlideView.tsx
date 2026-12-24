@@ -17,10 +17,11 @@ interface Props {
   stage: RefObject<HTMLDivElement | null>;
   announce: boolean;
   reduced: boolean;
-  onRestart?: () => void;
+  /** Botões do último slide. */
+  finale?: { restart: () => void; openCard: () => void };
 }
 
-export function SlideView({ slide, engine, stage, announce, reduced, onRestart }: Props) {
+export function SlideView({ slide, engine, stage, announce, reduced, finale }: Props) {
   const field = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const shown = useRef(false);
@@ -132,9 +133,17 @@ export function SlideView({ slide, engine, stage, announce, reduced, onRestart }
         </motion.dl>
       )}
 
-      {onRestart && (
-        <motion.div {...enter(0.5)} className="mt-4">
-          <button type="button" onClick={onRestart} className="min-h-12 w-full border-2 border-current text-[16px] font-bold">
+      {finale && (
+        <motion.div {...enter(0.5)} className="mt-4 flex gap-3">
+          <button
+            type="button"
+            onClick={finale.openCard}
+            className="min-h-12 flex-1 text-[16px] font-bold"
+            style={{ background: slide.ink, color: slide.background }}
+          >
+            Criar card
+          </button>
+          <button type="button" onClick={finale.restart} className="min-h-12 flex-1 border-2 border-current text-[16px] font-bold">
             Ver de novo
           </button>
         </motion.div>

@@ -44,8 +44,8 @@ export function pickArchetype(stats: Input): Archetype {
     const night = share([22, 23, 0, 1, 2, 3, 4]);
     const early = share([5, 6, 7, 8]);
     candidates.push(
-      { score: night / 0.35, archetype: make("coruja", `${pct(night)} dos seus commits saíram entre 22h e 5h.`) },
-      { score: early / 0.3, archetype: make("madrugada", `${pct(early)} dos seus commits saíram entre 5h e 9h.`) },
+      { score: night / 0.35, archetype: make("coruja", `${pct(night)} dos commits saíram entre 22h e 5h.`) },
+      { score: early / 0.3, archetype: make("madrugada", `${pct(early)} dos commits saíram entre 5h e 9h.`) },
     );
   }
 
@@ -61,15 +61,15 @@ export function pickArchetype(stats: Input): Archetype {
       score: collaboration.reviews / Math.max(1, collaboration.pullRequests) / 1.2,
       archetype: make(
         "lince",
-        `Você revisou ${collaboration.reviews} pull requests e abriu ${collaboration.pullRequests}.`,
+        `Pull requests: ${collaboration.reviews} revisados, ${collaboration.pullRequests} ${collaboration.pullRequests === 1 ? "aberto" : "abertos"}.`,
       ),
     });
   }
 
   const spoken = languages.filter((l) => l.share >= 0.1).length;
   candidates.push(
-    { score: spoken / 4, archetype: make("poliglota", `Seu ano se dividiu entre ${spoken} linguagens principais.`) },
-    { score: stats.repoCount / 15, archetype: make("nomade", `Seus commits passaram por ${stats.repoCount} repositórios.`) },
+    { score: spoken / 4, archetype: make("poliglota", `Um ano dividido entre ${spoken} linguagens principais.`) },
+    { score: stats.repoCount / 15, archetype: make("nomade", `Commits em ${stats.repoCount} repositórios diferentes.`) },
   );
 
   const winner = candidates
@@ -78,6 +78,6 @@ export function pickArchetype(stats: Input): Archetype {
 
   return (
     winner?.archetype ??
-    make("construcao", `Você apareceu em ${stats.activeDays} dias do ano e fez acontecer.`)
+    make("construcao", `Contribuições em ${stats.activeDays} ${stats.activeDays === 1 ? "dia" : "dias"} do ano.`)
   );
 }

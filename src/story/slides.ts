@@ -34,6 +34,19 @@ const PAPER = "#ffffff";
 /** Por posição, não por linguagem: as cores oficiais de Python e TypeScript são quase iguais. */
 const LANGUAGE_COLORS = ["#1e3bff", "#ff5b2e", "#ffc400", "#ff8fcb", "#0c3b2e"];
 
+/** Os números do slide final e do card. */
+export function factsOf(stats: YearStats): { value: string; label: string }[] {
+  const facts = [
+    { value: f.number(stats.total), label: stats.total === 1 ? "contribuição" : "contribuições" },
+    { value: f.number(stats.activeDays), label: stats.activeDays === 1 ? "dia ativo" : "dias ativos" },
+  ];
+  if (stats.streak && stats.streak.length >= 3) {
+    facts.push({ value: String(stats.streak.length), label: "dias seguidos" });
+  }
+  if (stats.languages[0]) facts.push({ value: stats.languages[0].name, label: "linguagem do ano" });
+  return facts;
+}
+
 export function buildSlides(stats: YearStats): Slide[] {
   const n = stats.days.length;
   const firstName = stats.user.name.split(/\s+/)[0]!;
@@ -205,14 +218,7 @@ export function buildSlides(stats: YearStats): Slide[] {
     title: stats.archetype.name,
     description: "Mascote do seu ano, feito de quadrados.",
     body: [stats.archetype.reason],
-    facts: [
-      { value: f.number(stats.total), label: stats.total === 1 ? "contribuição" : "contribuições" },
-      { value: f.number(stats.activeDays), label: stats.activeDays === 1 ? "dia ativo" : "dias ativos" },
-      ...(stats.streak && stats.streak.length >= 3
-        ? [{ value: String(stats.streak.length), label: "dias seguidos" }]
-        : []),
-      ...(stats.languages[0] ? [{ value: stats.languages[0].name, label: "linguagem do ano" }] : []),
-    ],
+    facts: factsOf(stats),
     picture: (w, h) => spritePicture(w, h, n, sprite),
   });
 
