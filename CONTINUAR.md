@@ -7,8 +7,8 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 
 **GitHub Wrapped**: retrospectiva do ano no GitHub em formato de stories, inspirada nas retrospectivas de apps de música. O ano vira 365 quadrados, um por dia, e os mesmos quadrados se reorganizam em cada slide: total, calendário, sequência, repositórios, linguagens, horários, colaboração e um mascote em pixels. No fim, a pessoa baixa um card para postar.
 
-- Site: https://wrapped-github-eosin.vercel.app (hoje, só a demo)
-- Repositório: `carloshfgit/wrapped-github`, branch `main`, sem pull requests por enquanto
+- Site: https://wrapped-github-eosin.vercel.app (demo e login com GitHub)
+- Repositório: `carloshfgit/wrapped-github`, ajustes na branch `dev`; o `main` é o que está no ar
 - Vercel: projeto `wrapped-github`, time `carloshfgits-projects`, plano Hobby
 
 ## Situação
@@ -17,28 +17,30 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 |---|---|
 | Consultas, cálculo e arquétipos | pronto |
 | Stories e demo com três pessoas fictícias | pronto |
-| Login com GitHub | código pronto, **desligado no site** até as variáveis serem salvas |
+| Login com GitHub | no ar, testado com uma conta real em 24/12/2026 |
 | Card para baixar (1080×1920 e 1200×630) | pronto |
-| Publicação | primeiro deploy feito pela CLI |
-| Deploy automático a cada push | **não ligado** |
+| Publicação | no ar |
+| Deploy automático a cada push | ligado: todo push no `main` vai direto para produção |
 
 ## Próximos passos
 
-1. [ ] Instalar o app da Vercel no GitHub (https://github.com/apps/vercel), só para este repositório, e rodar `vercel git connect`. Até lá, um push **não** atualiza o site.
-2. [ ] Criar o OAuth App em https://github.com/settings/developers
-   - Homepage URL: `https://wrapped-github-eosin.vercel.app`
-   - Callback URL: `https://wrapped-github-eosin.vercel.app/api/auth/callback/github`
-3. [ ] Salvar na Vercel, em Production: `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` e `AUTH_SECRET` (gerar com `openssl rand -base64 33`). As três são necessárias para o botão de login aparecer.
-4. [ ] Publicar de novo (`vercel deploy --prod`) e conferir o botão "Entrar com GitHub".
-5. [ ] Entrar com uma conta real e comparar os números com o perfil no GitHub.
+1. [ ] Testar em um celular de verdade: toque, deslize, pausa e o botão "Compartilhar" do card.
+2. [ ] Conferir com uma conta real os outros números, além do total: sequência, horários, linguagens e repositórios.
+
+## Configuração do site
+
+- **GitHub:** OAuth App "wrapped", em https://github.com/settings/developers
+  - Homepage URL: `https://wrapped-github-eosin.vercel.app`
+  - Callback URL: `https://wrapped-github-eosin.vercel.app/api/auth/callback/github`
+- **Vercel:** `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` e `AUTH_SECRET`, só em Production. Sem as três, o botão de login some e o site mostra só a demo. Mudou alguma? Publique de novo para valer.
 
 Se o domínio mudar, atualize também a URL de callback: ela precisa ser igual à do site.
 
-## O que ainda não foi testado
+## O que já foi testado e o que falta
 
-- **API real do GitHub.** As consultas são validadas contra o schema oficial, e o login foi testado de ponta a ponta com um GitHub simulado, mas nunca com uma conta de verdade. Esse script de simulação não está no repositório.
-- **Celular de verdade.** Toque, deslize e pausa só foram testados no Chromium. O botão "Compartilhar" do card não foi testado.
-- **Acesso anônimo ao site.** Pela configuração é público; confira em uma janela anônima.
+- **API real do GitHub.** O login com uma conta real funcionou, e o total de contribuições bateu com o do perfil. Os outros números ainda não foram comparados.
+- **Acesso anônimo ao site.** Confirmado: abre sem login na Vercel.
+- **Celular de verdade.** Falta testar. Toque, deslize e pausa só foram testados no Chromium, e o botão "Compartilhar" do card não foi testado.
 
 ## Decisões que valem manter
 
@@ -68,7 +70,7 @@ Link público da retrospectiva (exige banco de dados), comparação com o ano an
 
 - Antes de salvar: `npm test`, `npm run typecheck` e `npm run build`.
 - `npm run preview` gera a demo num arquivo só, útil para ver o visual sem servidor.
-- Numa nova sessão na nuvem, é preciso rodar `npm install`, instalar a CLI (`npm i -g vercel`) e fazer `vercel login` de novo. Depois: `vercel link --scope carloshfgits-projects --project wrapped-github`.
+- Numa nova sessão na nuvem, é preciso rodar `npm install`. Trabalhe na `dev`; para publicar, leve as mudanças ao `main`. A CLI da Vercel é opcional: `npm i -g vercel`, `vercel login` e `vercel link --scope carloshfgits-projects --project wrapped-github`.
 - Chaves nunca vão para o repositório, que é público, nem para o chat.
 
 ## Mensagem para abrir a próxima sessão

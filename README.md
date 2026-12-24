@@ -52,6 +52,6 @@ O escopo pedido é `read:user` (somente leitura do perfil). O token fica num coo
 - [x] Dados, cálculo e testes
 - [x] Stories com modo demo
 - [x] Login com GitHub e card para baixar (1080×1920 e 1200×630)
-- [ ] Publicação
+- [x] Publicação
 
-O login foi testado de ponta a ponta com um GitHub simulado. Falta rodar com uma conta real.
+O login foi testado com uma conta real, e o total de contribuições bateu com o do perfil. Falta testar em um celular de verdade.
