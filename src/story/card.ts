@@ -104,7 +104,7 @@ export async function drawCard(canvas: HTMLCanvasElement, stats: YearStats, form
 
   // Daqui em diante, de baixo para cima: o mascote fica com o espaço que sobrar.
   ctx.font = text(s.small, 600);
-  ctx.fillText("Ano em Quadrados", s.x, s.bottom);
+  ctx.fillText("GitHub Wrapped", s.x, s.bottom);
   y = s.bottom - s.small * 1.7 - yearHeight(s.column);
   drawYear(ctx, stats, sprite.ink, s.x, y, s.column);
 

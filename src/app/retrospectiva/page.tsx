@@ -5,7 +5,7 @@ import { auth, loginEnabled } from "@/auth";
 import { Retro } from "@/components/Retro";
 import { enter } from "../actions";
 
-export const metadata: Metadata = { title: "Sua retrospectiva | Ano em Quadrados", robots: { index: false } };
+export const metadata: Metadata = { title: "Sua retrospectiva | GitHub Wrapped", robots: { index: false } };
 
 export default async function Page() {
   await connection();

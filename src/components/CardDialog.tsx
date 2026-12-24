@@ -42,7 +42,7 @@ export function CardDialog({ stats, saveFile, onClose }: { stats: YearStats; sav
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (gone) return;
       if (!blob) throw new Error("O navegador não gerou a imagem.");
-      const file = new File([blob], `ano-em-quadrados-${stats.year}-${format}.png`, { type: "image/png" });
+      const file = new File([blob], `github-wrapped-${stats.year}-${format}.png`, { type: "image/png" });
       url = URL.createObjectURL(file);
       setImage({ file, url, format });
     };

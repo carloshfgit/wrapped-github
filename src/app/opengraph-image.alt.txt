@@ -1,1 +1,1 @@
-Ano em Quadrados: seu ano no GitHub, quadrado por quadrado, com uma coruja em pixels
+GitHub Wrapped: seu ano no GitHub, quadrado por quadrado, com uma coruja em pixels

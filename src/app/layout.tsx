@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Ano em Quadrados",
+  title: "GitHub Wrapped",
   description: "A retrospectiva do seu ano no GitHub, contada por 365 quadrados.",
 };
 

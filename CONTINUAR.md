@@ -5,7 +5,7 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 
 ## O que é
 
-**Ano em Quadrados** (nome provisório): retrospectiva do ano no GitHub em formato de stories, inspirada nas retrospectivas de apps de música. O ano vira 365 quadrados, um por dia, e os mesmos quadrados se reorganizam em cada slide: total, calendário, sequência, repositórios, linguagens, horários, colaboração e um mascote em pixels. No fim, a pessoa baixa um card para postar.
+**GitHub Wrapped**: retrospectiva do ano no GitHub em formato de stories, inspirada nas retrospectivas de apps de música. O ano vira 365 quadrados, um por dia, e os mesmos quadrados se reorganizam em cada slide: total, calendário, sequência, repositórios, linguagens, horários, colaboração e um mascote em pixels. No fim, a pessoa baixa um card para postar.
 
 - Site: https://wrapped-github-eosin.vercel.app (hoje, só a demo)
 - Repositório: `carloshfgit/wrapped-github`, branch `main`, sem pull requests por enquanto
@@ -51,7 +51,7 @@ Se o domínio mudar, atualize também a URL de callback: ela precisa ser igual �
 - **Frase do arquétipo sem "você",** porque o card é lido por outras pessoas.
 - **Slides sem dados somem,** e quem teve um ano parado recebe textos gentis, não zeros.
 - **Janeiro** ainda mostra o ano anterior (`src/lib/retro.ts`).
-- **Marca.** Sem "Wrapped" nem logo do Spotify no produto.
+- **Marca.** O nome é "GitHub Wrapped", escolhido em 24/12/2026. Sem logo do Spotify nem do GitHub, e com o aviso de projeto independente na página inicial.
 - **Textos** em português do Brasil, sem gênero presumido.
 
 ## Limites conhecidos

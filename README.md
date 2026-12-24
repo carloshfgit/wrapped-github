@@ -1,4 +1,4 @@
-# Ano em Quadrados
+# GitHub Wrapped
 
 Retrospectiva do seu ano no GitHub em formato de stories. O ano vira 365 quadrados, um por dia, e os mesmos quadrados se reorganizam em cada slide.
 
