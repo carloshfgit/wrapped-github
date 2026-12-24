@@ -9,6 +9,11 @@
   body {
     height: 100%;
   }
+  /* A cor da primeira tela, até a página assumir (ver usePageColor). */
+  html,
+  body {
+    background: #ff6a3d;
+  }
   body {
     margin: 0;
     font-family: var(--font-sans);
@@ -32,6 +37,18 @@
   letter-spacing: -0.035em;
   text-wrap: balance;
   overflow-wrap: anywhere;
+}
+
+/* O fundo vai até a borda do aparelho; o conteúdo desvia do relógio, do entalhe e da barra inferior. */
+@utility safe-area {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+@utility safe-screen {
+  padding: max(2.5rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+    max(2.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+}
+@utility min-h-safe {
+  min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 }
 
 /* O palco 9:16 dos stories: ocupa o celular inteiro e fica centralizado em telas largas. */

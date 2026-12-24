@@ -7,6 +7,7 @@ import { SquareEngine } from "@/story/engine";
 import { buildSlides } from "@/story/slides";
 import { CardDialog, type SaveFile } from "./CardDialog";
 import { SlideView } from "./SlideView";
+import { usePageColor } from "./usePageColor";
 
 const SLIDE_MS = 8000;
 const TAP_MS = 300;
@@ -36,6 +37,7 @@ export function Stories({ stats, note, saveFile, onClose }: Props) {
 
   const last = slides.length - 1;
   const slide = slides[index]!;
+  usePageColor(slide.background);
   // Com movimento reduzido, os slides só avançam quando a pessoa pede.
   const paused = userPaused ?? reduced;
 
@@ -116,7 +118,7 @@ export function Stories({ stats, note, saveFile, onClose }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <main
-        className="stage-frame fixed inset-0 flex touch-manipulation justify-center overflow-hidden transition-colors duration-700 select-none motion-reduce:transition-none"
+        className="stage-frame fixed inset-0 flex pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] touch-manipulation justify-center overflow-hidden transition-colors duration-700 select-none motion-reduce:transition-none"
         style={{ background: slide.background, color: slide.ink }}
         onPointerDown={onPointerDown}
         onPointerUp={release}
@@ -125,7 +127,7 @@ export function Stories({ stats, note, saveFile, onClose }: Props) {
         <section ref={stage} aria-roledescription="stories" aria-label="Retrospectiva" className="stage relative flex flex-col">
           <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 z-10 size-full" />
 
-          <header className="relative z-20 px-5 pt-3">
+          <header className="relative z-20 px-5 pt-[max(12px,env(safe-area-inset-top))]">
             <div className="flex gap-1">
               {slides.map((s, i) => (
                 <button

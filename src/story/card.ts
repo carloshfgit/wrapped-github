@@ -1,3 +1,4 @@
+import { SITE_HOST } from "@/lib/site";
 import type { YearStats } from "@/lib/stats/types";
 import { spritePicture } from "./layouts";
 import { factsOf } from "./slides";
@@ -104,7 +105,11 @@ export async function drawCard(canvas: HTMLCanvasElement, stats: YearStats, form
 
   // Daqui em diante, de baixo para cima: o mascote fica com o espaço que sobrar.
   ctx.font = text(s.small, 600);
-  ctx.fillText("GitHub Wrapped", s.x, s.bottom);
+  const brand = "GitHub Wrapped";
+  ctx.fillText(brand, s.x, s.bottom);
+  // O endereço vai na própria imagem: há aplicativos que descartam a mensagem que a acompanha.
+  fit(ctx, SITE_HOST, (px) => text(px), s.small, s.column - ctx.measureText(brand).width - 32, 1);
+  ctx.fillText(SITE_HOST, right - ctx.measureText(SITE_HOST).width, s.bottom);
   y = s.bottom - s.small * 1.7 - yearHeight(s.column);
   drawYear(ctx, stats, sprite.ink, s.x, y, s.column);
 

@@ -9,6 +9,7 @@ import type { YearStats } from "@/lib/stats/types";
 import { SquareEngine } from "@/story/engine";
 import { identiconPicture, wafflePicture } from "@/story/layouts";
 import { Stories } from "./Stories";
+import { usePageColor } from "./usePageColor";
 
 type State = { kind: "loading" } | { kind: "ready"; stats: YearStats } | { kind: "error"; error: GitHubErrorKind };
 
@@ -39,12 +40,20 @@ export function Retro({ login, enter }: { login: string; enter: () => Promise<vo
 
   if (state.kind === "ready") return <Stories stats={state.stats} onClose={close} />;
   if (state.kind === "loading") return <Loading login={login} />;
+  const retry = () => {
+    setState({ kind: "loading" });
+    setAttempt((n) => n + 1);
+  };
+  return <Failure error={state.error} enter={enter} retry={retry} />;
+}
 
-  const text = ERROR_TEXT[state.error];
-  const mustEnter = state.error === "auth" || state.error === "not_found";
+function Failure({ error, enter, retry }: { error: GitHubErrorKind; enter: () => Promise<void>; retry: () => void }) {
+  usePageColor("#ffb5dc");
+  const text = ERROR_TEXT[error];
+  const mustEnter = error === "auth" || error === "not_found";
   const button = "min-h-12 border-2 border-current px-6 text-[17px] font-bold";
   return (
-    <main className="grid min-h-dvh content-center bg-[#ffb5dc] px-5 py-10 text-[#3a0726]">
+    <main className="grid min-h-dvh content-center safe-screen bg-[#ffb5dc] text-[#3a0726]">
       <div role="alert" className="mx-auto w-full max-w-[520px]">
         <h1 className="display text-[clamp(2rem,7vw,3.2rem)]">{text.title}</h1>
         <p className="mt-4 text-[18px] leading-normal">{text.body}</p>
@@ -56,14 +65,7 @@ export function Retro({ login, enter }: { login: string; enter: () => Promise<vo
               </button>
             </form>
           ) : (
-            <button
-              type="button"
-              className={button}
-              onClick={() => {
-                setState({ kind: "loading" });
-                setAttempt((n) => n + 1);
-              }}
-            >
+            <button type="button" className={button} onClick={retry}>
               Tentar de novo
             </button>
           )}
@@ -80,6 +82,7 @@ const SWAP_MS = 1900;
 
 /** Enquanto o GitHub responde, os quadrados alternam entre o ano em grade e o avatar. */
 function Loading({ login }: { login: string }) {
+  usePageColor("#1e3bff");
   const reduced = useReducedMotion();
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -113,7 +116,7 @@ function Loading({ login }: { login: string }) {
   }, [login, reduced]);
 
   return (
-    <main className="grid min-h-dvh content-center justify-items-center gap-8 bg-[#1e3bff] px-5 py-10 text-white">
+    <main className="grid min-h-dvh content-center justify-items-center gap-8 safe-screen bg-[#1e3bff] text-white">
       <canvas ref={canvas} aria-hidden className="aspect-square w-[min(300px,46dvh)]" />
       <div role="status" className="max-w-[30ch] text-center">
         <h1 className="display text-[clamp(1.8rem,7vw,2.8rem)]">

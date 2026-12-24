@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SITE_URL, shareData } from "@/lib/site";
 import type { YearStats } from "@/lib/stats/types";
 import { CARD_FORMATS, type CardFormat, drawCard } from "@/story/card";
 
@@ -25,7 +26,7 @@ export function CardDialog({ stats, saveFile, onClose }: { stats: YearStats; sav
   const dialog = useRef<HTMLDialogElement>(null);
   const [format, setFormat] = useState<CardFormat>("stories");
   const [image, setImage] = useState<{ file: File; url: string; format: CardFormat } | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const el = dialog.current!;
@@ -47,7 +48,7 @@ export function CardDialog({ stats, saveFile, onClose }: { stats: YearStats; sav
       setImage({ file, url, format });
     };
     make().catch(() => {
-      if (!gone) setProblem("Não deu para criar a imagem neste navegador.");
+      if (!gone) setMessage("Não deu para criar a imagem neste navegador.");
     });
     return () => {
       gone = true;
@@ -59,15 +60,21 @@ export function CardDialog({ stats, saveFile, onClose }: { stats: YearStats; sav
 
   const run = async (save: SaveFile) => {
     if (!ready) return;
-    setProblem(null);
+    setMessage(null);
     try {
       await save(ready.file);
     } catch (error) {
       // Fechar a folha de compartilhamento não é um erro.
       if (error instanceof DOMException && error.name === "AbortError") return;
-      setProblem("Não deu para salvar por aqui. Segure a imagem, ou clique nela com o botão direito, para salvar.");
+      setMessage("Não deu para salvar por aqui. Segure a imagem, ou clique nela com o botão direito, para salvar.");
     }
   };
+
+  const copyLink = () =>
+    navigator.clipboard
+      .writeText(SITE_URL)
+      .then(() => setMessage("Link copiado."))
+      .catch(() => setMessage(`Não deu para copiar. O link é ${SITE_URL}`));
 
   return (
     <dialog
@@ -78,7 +85,7 @@ export function CardDialog({ stats, saveFile, onClose }: { stats: YearStats; sav
         onClose();
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-auto max-h-[calc(100dvh-24px)] w-[min(440px,calc(100vw-24px))] overflow-y-auto bg-white p-0 text-[#1c0d14] backdrop:bg-black/70"
+      className="m-auto max-h-[calc(100dvh-2*max(12px,env(safe-area-inset-top),env(safe-area-inset-bottom)))] w-[min(440px,calc(100vw-24px))] overflow-y-auto bg-white p-0 text-[#1c0d14] backdrop:bg-black/70"
     >
       <div className="p-5">
         <div className="-mt-2 -mr-3 flex items-center justify-between">
@@ -127,7 +134,7 @@ export function CardDialog({ stats, saveFile, onClose }: { stats: YearStats; sav
             <button
               type="button"
               className={`${action} bg-[#1c0d14] text-white`}
-              onClick={() => run((file) => navigator.share({ files: [file] }))}
+              onClick={() => run((file) => navigator.share(shareData(file, (data) => navigator.canShare(data))))}
             >
               Compartilhar
             </button>
@@ -136,8 +143,11 @@ export function CardDialog({ stats, saveFile, onClose }: { stats: YearStats; sav
             Baixar imagem
           </button>
         </div>
-        <p role="status" className="mt-3 text-[15px] leading-snug empty:hidden">
-          {problem}
+        <button type="button" onClick={copyLink} className="mt-1 min-h-11 w-full text-[16px] font-semibold underline underline-offset-4">
+          Copiar o link do site
+        </button>
+        <p role="status" className="mt-1 text-center text-[15px] leading-snug empty:hidden">
+          {message}
         </p>
       </div>
     </dialog>

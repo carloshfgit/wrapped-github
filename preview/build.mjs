@@ -32,7 +32,7 @@ writeFileSync(
 <meta charset="utf-8">
 <title>GitHub Wrapped</title>
 <meta name="claude:search" content="Demonstração de uma retrospectiva anual do GitHub em formato de stories, parecida com as retrospectivas de apps de música. A pessoa escolhe um perfil fictício e avança por telas coloridas em que 365 quadrados formam números, calendário, barras, uma cidade e um mascote em pixels.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>${css}</style>
 </head>
 <body><div id="app"></div><script>${script}</script></body>

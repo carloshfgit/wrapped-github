@@ -6,6 +6,7 @@ import { PERSONAS } from "@/lib/demo/personas";
 import { SquareEngine } from "@/story/engine";
 import { spritePicture } from "@/story/layouts";
 import { SPRITES } from "@/story/sprites";
+import { usePageColor } from "./usePageColor";
 
 const CAST = [SPRITES.coruja, SPRITES.lince, SPRITES.maratona, SPRITES.nomade, SPRITES.madrugada, SPRITES.broto];
 const HOLD_MS = 3200;
@@ -30,6 +31,7 @@ export function Home({ account }: { account?: Account }) {
   const [box, setBox] = useState({ w: 0, h: 0 });
   const drawn = useRef(-1);
   const sprite = CAST[index]!;
+  usePageColor(sprite.background);
 
   useEffect(() => {
     const el = canvas.current!;
@@ -63,10 +65,10 @@ export function Home({ account }: { account?: Account }) {
 
   return (
     <main
-      className="min-h-full transition-colors duration-1000 motion-reduce:transition-none"
+      className="safe-area min-h-full transition-colors duration-1000 motion-reduce:transition-none"
       style={{ background: sprite.background, color: sprite.ink }}
     >
-      <div className="mx-auto grid min-h-dvh max-w-[1240px] grid-cols-1 content-center items-center gap-x-16 gap-y-8 px-5 py-8 md:grid-cols-2 md:px-10">
+      <div className="mx-auto grid min-h-safe max-w-[1240px] grid-cols-1 content-center items-center gap-x-16 gap-y-8 px-5 py-8 md:grid-cols-2 md:px-10">
         <canvas
           ref={canvas}
           aria-hidden

@@ -34,7 +34,7 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
   - Callback URL: `https://wrapped-github-eosin.vercel.app/api/auth/callback/github`
 - **Vercel:** `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` e `AUTH_SECRET`, só em Production. Sem as três, o botão de login some e o site mostra só a demo. Mudou alguma? Publique de novo para valer.
 
-Se o domínio mudar, atualize também a URL de callback: ela precisa ser igual à do site.
+Se o domínio mudar, atualize também a URL de callback: ela precisa ser igual à do site. Troque também o endereço em `src/lib/site.ts`, que aparece no card e na mensagem ao compartilhar.
 
 ## O que já foi testado e o que falta
 
