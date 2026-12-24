@@ -19,15 +19,15 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 | Stories e demo com três pessoas fictícias | pronto |
 | Login com GitHub | no ar, testado com uma conta real em 24/12/2026 |
 | Card para baixar (1080×1920 e 1200×630) | pronto, com o endereço do site |
-| Conquistas: 8 com níveis e 5 únicas, na tela e no card | prontas na `dev`, ainda não publicadas |
+| Conquistas: 8 com níveis e 5 únicas, na tela e no card | no ar desde a 1.2.0 |
 | Logo na aba e na tela inicial do iPhone | pronta (`npm run icons`) |
-| Publicação | no ar, versão 1.1.0 |
+| Publicação | no ar, versão 1.2.0 |
 | Deploy automático a cada push | ligado: todo push no `main` vai direto para produção |
 
 ## Próximos passos
 
 1. [ ] Testar em um iPhone de verdade: toque, deslize, pausa, cor até o topo, ícone na tela inicial e o botão "Compartilhar" do card (devem chegar a imagem e o link).
-2. [ ] Conferir com uma conta real os outros números, além do total: sequência, horários, linguagens e repositórios.
+2. [ ] Conferir com uma conta real os outros números, além do total: sequência, horários, linguagens, repositórios e conquistas. Ver também se os limites dos níveis estão justos.
 
 ## Configuração do site
 

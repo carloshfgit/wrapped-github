@@ -10,7 +10,7 @@ O ano vira 365 quadrados, um por dia. A cada tela eles se reorganizam para mostr
 
 Não quer entrar com a sua conta? O site tem três pessoas de exemplo para você conhecer antes.
 
-![Quatro telas da retrospectiva: total de contribuições, calendário do ano, horário dos commits e o mascote Coruja de plantão](docs/telas.png)
+![Quatro telas da retrospectiva: total de contribuições, calendário do ano, conquistas com níveis e o mascote Coruja de plantão](docs/telas.png)
 
 <sub>As telas usam uma pessoa e números inventados.</sub>
 
@@ -22,9 +22,10 @@ Não quer entrar com a sua conta? O site tem três pessoas de exemplo para você
 - **Seus repositórios** e **suas linguagens** do ano
 - **Seu horário:** de manhã cedo, à tarde ou de madrugada?
 - **Suas conversas:** pull requests, revisões e issues
+- **Suas conquistas,** entre 13 possíveis: oito sobem de nível, de Byte a Terabyte, e cinco são únicas, como "Mês perfeito" e "Volta por cima"
 - **Seu mascote,** entre oito possíveis, escolhido pelo jeito como você programou
 
-No fim, dá para baixar ou compartilhar um card, no formato de stories ou de post.
+No fim, dá para baixar ou compartilhar um card com o mascote e as suas três principais conquistas, no formato de stories ou de post.
 
 ## Como usar
 
@@ -48,6 +49,9 @@ Ele usa uma amostra de até 500 commits em cada um dos seus 20 repositórios mai
 
 **Por que apareceu uma linguagem que eu quase não uso?**
 Conta a linguagem principal de cada repositório, e não a de cada arquivo que você escreveu.
+
+**Trabalho em repositórios privados. Por que meus níveis estão baixos?**
+O GitHub só informa quantas contribuições privadas houve em cada dia, sem dizer se foram commits, revisões ou outra coisa. Por isso, elas contam para os dias ativos e a sequência, mas não para os outros níveis.
 
 **Faltou uma tela para mim. É erro?**
 Não. Telas sem dados suficientes não aparecem.
@@ -92,11 +96,13 @@ Um OAuth App tem um só endereço de callback. Para publicar a sua versão, crie
 | Pasta | O que tem |
 |---|---|
 | `src/lib/github` | consultas e cliente da API |
-| `src/lib/stats` | cálculo das estatísticas e do mascote |
+| `src/lib/stats` | cálculo das estatísticas, das conquistas e do mascote |
 | `src/lib/demo` | pessoas fictícias, no mesmo formato que a API devolve |
 | `src/story` | texto dos slides, posição dos quadrados, animação e card |
 | `src/components` | página inicial, player e janela do card |
 | `src/auth.ts`, `src/app/api` | login e a rota que monta a retrospectiva |
+
+Os limites de cada nível estão em `src/lib/stats/achievements.ts`; os nomes e ícones das conquistas, em `src/story/badges.ts`.
 
 Para criar um slide, acrescente um item em `src/story/slides.ts`. A função `picture(w, h)` precisa devolver um quadrado por dia do ano, e os testes cobram isso.
 
