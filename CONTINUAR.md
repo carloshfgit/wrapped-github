@@ -53,7 +53,7 @@ Se o domínio mudar, atualize também a URL de callback: ela precisa ser igual �
 - **Um quadrado por dia.** Toda função `picture(w, h)` devolve exatamente um quadrado por dia do ano, inclusive em ano bissexto. Os testes cobram isso.
 - **Nada de gráfico decorativo.** Se parece um gráfico, mostra dados reais.
 - **Frase do arquétipo sem "você",** porque o card é lido por outras pessoas.
-- **Conquistas.** Limites em `src/lib/stats/achievements.ts`; nomes, cores e ícones em `src/story/badges.ts`. O primeiro nível é baixo de propósito, e as únicas têm lugar reservado, para não premiar só volume. O nível é um quadrado de 1×1 a 4×4. No card, os ícones usam a cor do texto.
+- **Conquistas.** Limites em `src/lib/stats/achievements.ts`; nomes, cores e ícones em `src/story/badges.ts`. O primeiro nível é baixo de propósito, e as únicas têm lugar reservado, para não premiar só volume. Os níveis são Byte, Kilobyte, Megabyte, Gigabyte e Terabyte, escritos numa etiqueta. No card, os ícones usam a cor do texto.
 - **Conquistas e repositórios privados.** O GitHub só informa a contagem por dia, então commits, pull requests, revisões, issues, repositórios e linguagens contam só o que é público. A tela avisa.
 - **Slides sem dados somem,** e quem teve um ano parado recebe textos gentis, não zeros.
 - **Janeiro** ainda mostra o ano anterior (`src/lib/retro.ts`).

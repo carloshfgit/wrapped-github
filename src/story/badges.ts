@@ -1,6 +1,11 @@
 import type { Achievement, AchievementId } from "@/lib/stats/types";
 import * as f from "./format";
 
+const LEVELS = ["Byte", "Kilobyte", "Megabyte", "Gigabyte", "Terabyte"];
+
+/** O nome do nível; null nas conquistas únicas, que não têm nível. */
+export const levelName = (level: number | null): string | null => (level === null ? null : LEVELS[level - 1]!);
+
 interface Badge {
   name: string;
   color: string;
@@ -45,7 +50,7 @@ export const BADGES: Record<AchievementId, Badge> = {
   },
   sequencia: {
     name: "Fogo aceso",
-    color: "#e2360c",
+    color: "#c92d08",
     icon: ["...#...", "..##...", ".###.#.", ".######", "###.###", "##...##", ".##.##."],
     ...count("dia seguido", "dias seguidos"),
   },
@@ -63,7 +68,7 @@ export const BADGES: Record<AchievementId, Badge> = {
   },
   mesPerfeito: {
     name: "Mês perfeito",
-    color: "#e2360c",
+    color: "#c92d08",
     icon: ["...#...", "..###..", "#######", ".#####.", ".#####.", ".##.##.", ".#...#."],
     detail: (month) => `${f.monthName(month)} completo`,
   },
@@ -87,7 +92,7 @@ export const BADGES: Record<AchievementId, Badge> = {
   },
   diaEpico: {
     name: "Dia épico",
-    color: "#e2360c",
+    color: "#c92d08",
     icon: ["....##.", "...##..", "..##...", ".#####.", "...##..", "..##...", ".##...."],
     detail: (v) => `${f.number(v)} num dia só`,
   },
@@ -111,5 +116,5 @@ export function nearMiss(all: Achievement[]): string | null {
   if (!best) return null;
   const badge = BADGES[best.id];
   const missing = best.next! - best.value;
-  return `Por pouco: ${missing === 1 ? "faltou" : "faltaram"} ${f.plural(missing, ...badge.unit!)} para ${badge.name} subir de nível.`;
+  return `Por pouco: ${missing === 1 ? "faltou" : "faltaram"} ${f.plural(missing, ...badge.unit!)} para ${badge.name} virar ${levelName(best.level! + 1)}.`;
 }

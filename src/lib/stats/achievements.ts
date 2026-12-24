@@ -1,15 +1,15 @@
 import type { Achievement, GradedId, YearStats } from "./types";
 
-/** O mínimo para cada nível, de 1 a 4. O primeiro é baixo de propósito: um ano calmo também ganha conquistas. */
-export const GOALS: Record<GradedId, [number, number, number, number]> = {
-  commits: [10, 250, 1000, 2500],
-  pullRequests: [1, 25, 100, 250],
-  reviews: [1, 25, 100, 300],
-  issues: [1, 15, 50, 100],
-  presenca: [10, 100, 200, 300],
-  sequencia: [3, 30, 100, 365],
-  repositorios: [2, 10, 20, 40],
-  linguagens: [2, 4, 6, 8],
+/** O mínimo para cada nível, de 1 a 5. O primeiro é baixo de propósito: um ano calmo também ganha conquistas. */
+export const GOALS: Record<GradedId, [number, number, number, number, number]> = {
+  commits: [10, 100, 500, 1500, 4000],
+  pullRequests: [1, 10, 50, 150, 400],
+  reviews: [1, 10, 50, 150, 400],
+  issues: [1, 10, 30, 80, 200],
+  presenca: [10, 50, 120, 220, 330],
+  sequencia: [3, 10, 30, 90, 180],
+  repositorios: [2, 5, 10, 20, 40],
+  linguagens: [2, 3, 5, 7, 10],
 };
 
 const COMEBACK_DAYS = 30;

@@ -1,6 +1,6 @@
 import { SITE_HOST } from "@/lib/site";
 import type { Achievement, YearStats } from "@/lib/stats/types";
-import { BADGES, topAchievements } from "./badges";
+import { BADGES, levelName, topAchievements } from "./badges";
 import { spritePicture } from "./layouts";
 import { factsOf } from "./slides";
 import { SPRITES } from "./sprites";
@@ -21,7 +21,7 @@ const CARD_BADGES = 3;
 
 /** O texto que substitui a imagem do card para quem usa leitor de tela. */
 export function cardDescription(stats: YearStats): string {
-  const names = topAchievements(stats.achievements, CARD_BADGES).map((a) => BADGES[a.id].name);
+  const names = topAchievements(stats.achievements, CARD_BADGES).map((a) => [BADGES[a.id].name, levelName(a.level)].filter(Boolean).join(" "));
   const won = names.length > 0 ? ` Conquistas: ${names.join(", ")}.` : "";
   return `Card com o resultado ${stats.archetype.name}. ${stats.archetype.reason}${won}`;
 }
@@ -75,30 +75,39 @@ function drawSprite(ctx: Ctx, stats: YearStats, x: number, y: number, size: numb
   }
 }
 
-/** Cada conquista: ícone, nível e nome. Tudo na cor do texto, que contrasta com qualquer fundo. */
-function drawBadges(
-  ctx: Ctx,
-  badges: Achievement[],
-  ink: string,
-  { step, px, width, at }: { step: number; px: number; width: number; at: (index: number) => { x: number; y: number } },
-) {
-  ctx.fillStyle = ink;
+interface BadgeLayout {
+  step: number;
+  px: number;
+  width: number;
+  at: (index: number) => { x: number; y: number };
+}
+
+/** Cada conquista: ícone, nome e, embaixo, o nível. Tudo na cor do texto, que contrasta com qualquer fundo. */
+function drawBadges(ctx: Ctx, badges: Achievement[], colors: { ink: string; background: string }, layout: BadgeLayout) {
+  const { step, px, width, at } = layout;
   // Os nomes saem todos do mesmo tamanho: o que couber para o mais longo.
   const size = Math.min(...badges.map((b) => fit(ctx, BADGES[b.id].name, (n) => text(n, 700), px, width, 1).size));
-  ctx.font = text(size, 700);
+  const small = size * 0.88;
   badges.forEach(({ id, level }, i) => {
     const { icon, name } = BADGES[id];
     const { x, y } = at(i);
-    const square = (column: number, row: number, side: number) =>
-      ctx.fillRect(x + (column + 0.5 - side / 2) * step, y + (row + 0.5 - side / 2) * step, side * step, side * step);
-    icon.forEach((line, row) => [...line].forEach((ch, column) => ch === "#" && square(column, row, 0.9)));
-    if (level !== null) {
-      for (let slot = 0; slot < 16; slot++) {
-        const [column, up] = [slot % 4, Math.floor(slot / 4)];
-        square(icon[0]!.length + 1 + column, 6 - up, column < level && up < level ? 0.9 : 0.25);
-      }
-    }
-    ctx.fillText(name, x, y + 7 * step + size * 1.2);
+    ctx.fillStyle = colors.ink;
+    icon.forEach((line, row) =>
+      [...line].forEach((ch, column) => {
+        if (ch === "#") ctx.fillRect(x + (column + 0.05) * step, y + (row + 0.05) * step, step * 0.9, step * 0.9);
+      }),
+    );
+    const baseline = y + 7 * step + size * 1.2;
+    ctx.font = text(size, 700);
+    ctx.fillText(name, x, baseline);
+    const label = levelName(level);
+    if (label === null) return;
+    ctx.font = text(small, 700);
+    const height = small * 1.4;
+    const top = baseline + size * 0.4;
+    ctx.fillRect(x, top, ctx.measureText(label).width + small * 0.7, height);
+    ctx.fillStyle = colors.background;
+    ctx.fillText(label, x + small * 0.35, top + small * 1.05);
   });
 }
 
@@ -180,13 +189,15 @@ export async function drawCard(canvas: HTMLCanvasElement, stats: YearStats, form
     const top = headingEnd + (room - size) / 2;
     if (badges.length === 0) return drawSprite(ctx, stats, (width - size) / 2, top, size);
     drawSprite(ctx, stats, s.x, top, size);
-    const px = 34;
-    const row = size / CARD_BADGES;
-    const step = Math.min(16, (row - px * 1.2 - 26) / 7);
+    const px = 32;
+    const words = px * 2.85;
+    // A coluna usa toda a altura livre, um pouco mais do que o mascote.
+    const row = Math.min(room - 16, s.column * 0.66) / CARD_BADGES;
+    const step = Math.min(15, (row - words - 18) / 7);
     const x = s.x + size + gap;
-    const block = step * 7 + px * 1.2;
-    const first = top + (size - row * (badges.length - 1) - block) / 2;
-    drawBadges(ctx, badges, sprite.ink, { step, px, width: right - x, at: (i) => ({ x, y: first + i * row }) });
+    const last = badges.at(-1)!.level === null ? px * 1.2 : words;
+    const first = headingEnd + (room - row * (badges.length - 1) - step * 7 - last) / 2;
+    drawBadges(ctx, badges, sprite, { step, px, width: right - x, at: (i) => ({ x, y: first + i * row }) });
   } else {
     const size = width - right - s.x * 2;
     const left = right + s.x;
@@ -194,12 +205,12 @@ export async function drawCard(canvas: HTMLCanvasElement, stats: YearStats, form
     const extra = 28;
     const lot = (size + extra * 2) / CARD_BADGES;
     const step = lot / 16;
-    const strip = badges.length > 0 ? step * 7 + 48 : 0;
+    const strip = badges.length > 0 ? step * 7 + 74 : 0;
     const top = (height - size - strip) / 2;
     drawSprite(ctx, stats, left, top, size);
     if (badges.length > 0) {
       const at = (i: number) => ({ x: left - extra + i * lot, y: top + size + 22 });
-      drawBadges(ctx, badges, sprite.ink, { step, px: 21, width: lot - 14, at });
+      drawBadges(ctx, badges, sprite, { step, px: 21, width: lot - 14, at });
     }
   }
 }

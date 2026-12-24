@@ -23,7 +23,7 @@ export interface Archetype {
   reason: string;
 }
 
-/** Conquistas com quatro níveis, por quantidade. */
+/** Conquistas com cinco níveis, por quantidade. */
 export type GradedId =
   | "commits"
   | "pullRequests"
@@ -38,7 +38,7 @@ export type AchievementId = GradedId | UniqueId;
 
 export interface Achievement {
   id: AchievementId;
-  /** 1 a 4; null nas conquistas únicas. */
+  /** 1 a 5, de Byte a Terabyte; null nas conquistas únicas. */
   level: number | null;
   value: number;
   /** O mínimo do próximo nível; null no último e nas únicas. */

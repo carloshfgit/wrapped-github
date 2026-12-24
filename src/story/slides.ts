@@ -1,6 +1,6 @@
 import type { YearStats } from "@/lib/stats/types";
 import * as f from "./format";
-import { BADGES, nearMiss, topAchievements } from "./badges";
+import { BADGES, levelName, nearMiss, topAchievements } from "./badges";
 import {
   badgesPicture,
   barsPicture,
@@ -215,9 +215,12 @@ export function buildSlides(stats: YearStats): Slide[] {
   const shelf = topAchievements(stats.achievements);
   if (shelf.length > 0) {
     const all = stats.achievements.length;
-    const items = shelf.map((a) => ({ ...BADGES[a.id], detail: BADGES[a.id].detail(a.value), level: a.level }));
+    const describe = (list: typeof shelf) =>
+      list.map((a) => ({ ...BADGES[a.id], detail: BADGES[a.id].detail(a.value), level: levelName(a.level) }));
+    const items = describe(shelf);
+    // Em telas baixas, quatro insígnias legíveis valem mais do que seis minúsculas.
+    const few = describe(topAchievements(stats.achievements, 4));
     const body: string[] = [];
-    if (shelf.some((a) => a.level !== null)) body.push("O quadrado é o nível, de 1 a 4.");
     // O GitHub só informa quantas contribuições privadas houve por dia, sem dizer o que foram.
     if (stats.restricted > 0) body.push("Dos repositórios privados, só os dias entram na conta.");
     const miss = nearMiss(stats.achievements);
@@ -227,9 +230,9 @@ export function buildSlides(stats: YearStats): Slide[] {
       background: "#cbb8ff",
       ink: INK,
       title: `Você ganhou ${f.plural(all, "conquista", "conquistas")}`,
-      description: f.list(items.map((i) => `${i.name}${i.level ? `, nível ${i.level} de 4` : ""}: ${i.detail}`)),
+      description: f.list(items.map((i) => `${i.name}${i.level ? `, nível ${i.level}` : ""}: ${i.detail}`)),
       body,
-      picture: (w, h) => badgesPicture(w, h, n, items, "#9a83dc"),
+      picture: (w, h) => badgesPicture(w, h, n, h < 300 ? few : items),
     });
   }
 
