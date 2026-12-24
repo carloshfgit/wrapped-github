@@ -18,14 +18,16 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 | Consultas, cálculo e arquétipos | pronto |
 | Stories e demo com três pessoas fictícias | pronto |
 | Login com GitHub | no ar, testado com uma conta real em 24/12/2026 |
-| Card para baixar (1080×1920 e 1200×630) | pronto |
-| Publicação | no ar |
+| Card para baixar (1080×1920 e 1200×630) | pronto, com o endereço do site |
+| Logo na aba e na tela inicial do iPhone | pronta (`npm run icons`) |
+| Publicação | no ar, versão 1.0.0 |
 | Deploy automático a cada push | ligado: todo push no `main` vai direto para produção |
 
 ## Próximos passos
 
-1. [ ] Testar em um celular de verdade: toque, deslize, pausa e o botão "Compartilhar" do card.
-2. [ ] Conferir com uma conta real os outros números, além do total: sequência, horários, linguagens e repositórios.
+1. [ ] Testar em um iPhone de verdade: toque, deslize, pausa, cor até o topo, ícone na tela inicial e o botão "Compartilhar" do card (devem chegar a imagem e o link).
+2. [ ] Escolher uma licença. Sem ela, outras pessoas podem ler o código, mas não têm permissão para reutilizá-lo.
+3. [ ] Conferir com uma conta real os outros números, além do total: sequência, horários, linguagens e repositórios.
 
 ## Configuração do site
 
@@ -68,6 +70,7 @@ Link público da retrospectiva (exige banco de dados), comparação com o ano an
 
 ## Para quem for trabalhar aqui
 
+- Para lançar uma versão: `npm version X.Y.Z --no-git-tag-version` na `dev`, leve ao `main` e crie a release com a tag `vX.Y.Z`. As telas do README ficam em `docs/telas.png`.
 - Antes de salvar: `npm test`, `npm run typecheck` e `npm run build`.
 - `npm run preview` gera a demo num arquivo só, útil para ver o visual sem servidor.
 - Numa nova sessão na nuvem, é preciso rodar `npm install`. Trabalhe na `dev`; para publicar, leve as mudanças ao `main`. A CLI da Vercel é opcional: `npm i -g vercel`, `vercel login` e `vercel link --scope carloshfgits-projects --project wrapped-github`.
