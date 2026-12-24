@@ -18,11 +18,21 @@ const ROWS = [
   ".AWWWWWAAWWWWWA.",
   ".AAWWWAPPAWWWAA.",
   ".AAAAAAPPAAAAAA.",
-  ".AAAAAAWWAAAAAA.",
-  "..AAAAWAAWAAAA..",
+  ".AAAAAAAAAAAAAA.",
+  "..AAAAAAAAAAAA..",
   "...AAAAAAAAAA...",
   "................",
 ];
+
+// A boca é a única parte em traço liso, nas mesmas unidades da grade: um risco que desce do focinho e abre num "^".
+const MOUTH = {
+  lines: [
+    [[8, 12], [8, 13]],
+    [[6.6, 14.2], [8, 12.8], [9.4, 14.2]],
+  ],
+  width: 0.5,
+  color: COLORS.W,
+};
 
 function svg() {
   const rects = ROWS.flatMap((row, y) =>
@@ -30,8 +40,29 @@ function svg() {
       (m) => `<rect x="${m.index}" y="${y}" width="${m[0].length}" height="1" fill="${COLORS[m[1]]}"/>`,
     ),
   );
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="${BACKGROUND}"/>${rects.join("")}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="${BACKGROUND}"/>${rects.join("")}<path d="${MOUTH.lines.map((line) => `M${line.map((p) => p.join(" ")).join("L")}`).join("")}" fill="none" stroke="${MOUTH.color}" stroke-width="${MOUTH.width}" shape-rendering="auto"/></svg>\n`;
 }
+
+/** Quanto do pixel o traço cobre, de 0 a 1, com 8×8 amostras. */
+function mouthCoverage(px, py, unit, margin) {
+  const segments = MOUTH.lines.flatMap((line) => line.slice(1).map((end, i) => [line[i], end]));
+  const N = 8;
+  let hits = 0;
+  for (let i = 0; i < N * N; i++) {
+    const x = (px + ((i % N) + 0.5) / N - margin) / unit;
+    const y = (py + (Math.floor(i / N) + 0.5) / N - margin) / unit;
+    const inside = segments.some(([[ax, ay], [bx, by]]) => {
+      const length = Math.hypot(bx - ax, by - ay);
+      const along = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / length;
+      const across = ((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / length;
+      return along >= 0 && along <= length && Math.abs(across) <= MOUTH.width / 2;
+    });
+    if (inside) hits++;
+  }
+  return hits / (N * N);
+}
+
+const channels = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
 
 /** PNG quadrado e opaco: o iPhone pintaria o transparente de preto. O canal alfa existe porque o Next o exige no .ico. */
 function png(size, unit) {
@@ -40,8 +71,10 @@ function png(size, unit) {
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const cell = ROWS[Math.floor((y - margin) / unit)]?.[Math.floor((x - margin) / unit)];
-      const rgb = Number.parseInt((COLORS[cell] ?? BACKGROUND).slice(1), 16);
-      raw.writeUInt32BE(rgb * 256 + 255, y * (size * 4 + 1) + 1 + x * 4);
+      const cover = mouthCoverage(x, y, unit, margin);
+      const mouth = channels(MOUTH.color);
+      const rgb = channels(COLORS[cell] ?? BACKGROUND).map((c, i) => Math.round(c + (mouth[i] - c) * cover));
+      raw.set([...rgb, 255], y * (size * 4 + 1) + 1 + x * 4);
     }
   }
   const chunk = (type, data) => {
