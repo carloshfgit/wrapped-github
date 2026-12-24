@@ -8,6 +8,7 @@ npm run dev        # http://localhost:3000
 npm test           # cálculo, consultas (contra o schema do GitHub) e desenhos
 npm run typecheck
 npm run preview    # gera preview/dist/index.html, a demo num arquivo só
+npm run icons      # gera a logo da aba e da tela inicial a partir de scripts/icons.mjs
 ```
 
 ## Como funciona
