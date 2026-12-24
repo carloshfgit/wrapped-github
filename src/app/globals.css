@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Mona Sans na largura máxima: a voz dos títulos. */
+@utility display {
+  font-variation-settings: "wdth" 125;
+  font-stretch: 125%;
+  font-weight: 850;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* O palco 9:16 dos stories: ocupa o celular inteiro e fica centralizado em telas largas. */
+@utility stage-frame {
+  container-type: size;
+}
+@utility stage {
+  container-type: inline-size;
+  width: min(100cqw, max(56.25cqh, 340px));
+  height: 100cqh;
+}
