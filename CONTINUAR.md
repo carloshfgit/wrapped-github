@@ -20,7 +20,7 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 | Login com GitHub | no ar, testado com uma conta real em 24/12/2026 |
 | Card para baixar (1080×1920 e 1200×630) | pronto, com o endereço do site |
 | Logo na aba e na tela inicial do iPhone | pronta (`npm run icons`) |
-| Publicação | no ar, versão 1.0.0 |
+| Publicação | no ar, versão 1.1.0 |
 | Deploy automático a cada push | ligado: todo push no `main` vai direto para produção |
 
 ## Próximos passos
