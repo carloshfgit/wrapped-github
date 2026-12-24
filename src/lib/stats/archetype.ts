@@ -13,7 +13,7 @@ export const ARCHETYPE_NAMES: Record<ArchetypeId, string> = {
 
 const pct = (value: number) => `${Math.round(value * 100)}%`;
 
-type Input = Omit<YearStats, "archetype">;
+type Input = Omit<YearStats, "archetype" | "achievements">;
 
 /**
  * Cada candidato tem uma pontuação relativa ao próprio limiar (1 = atingiu).

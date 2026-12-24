@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SITE_URL, shareData } from "@/lib/site";
 import type { YearStats } from "@/lib/stats/types";
-import { CARD_FORMATS, type CardFormat, drawCard } from "@/story/card";
+import { CARD_FORMATS, type CardFormat, cardDescription, drawCard } from "@/story/card";
 
 /** Troca o jeito de salvar onde o download comum não funciona (a prévia usa isto). */
 export type SaveFile = (file: File) => Promise<void>;
@@ -123,7 +123,7 @@ export function CardDialog({ stats, saveFile, onClose }: { stats: YearStats; sav
           {ready && (
             <img
               src={ready.url}
-              alt={`Card com o resultado ${stats.archetype.name}. ${stats.archetype.reason}`}
+              alt={cardDescription(stats)}
               className="max-h-[min(54dvh,520px)] max-w-full object-contain"
             />
           )}

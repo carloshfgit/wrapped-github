@@ -5,7 +5,7 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 
 ## O que é
 
-**GitHub Wrapped**: retrospectiva do ano no GitHub em formato de stories, inspirada nas retrospectivas de apps de música. O ano vira 365 quadrados, um por dia, e os mesmos quadrados se reorganizam em cada slide: total, calendário, sequência, repositórios, linguagens, horários, colaboração e um mascote em pixels. No fim, a pessoa baixa um card para postar.
+**GitHub Wrapped**: retrospectiva do ano no GitHub em formato de stories, inspirada nas retrospectivas de apps de música. O ano vira 365 quadrados, um por dia, e os mesmos quadrados se reorganizam em cada slide: total, calendário, sequência, repositórios, linguagens, horários, colaboração, conquistas e um mascote em pixels. No fim, a pessoa baixa um card para postar.
 
 - Site: https://wrapped-github-eosin.vercel.app (demo e login com GitHub)
 - Repositório: `carloshfgit/wrapped-github`, ajustes na branch `dev`; o `main` é o que está no ar
@@ -19,6 +19,7 @@ Para rodar o projeto e configurar o login, veja o [README](README.md).
 | Stories e demo com três pessoas fictícias | pronto |
 | Login com GitHub | no ar, testado com uma conta real em 24/12/2026 |
 | Card para baixar (1080×1920 e 1200×630) | pronto, com o endereço do site |
+| Conquistas: 8 com níveis e 5 únicas, na tela e no card | prontas na `dev`, ainda não publicadas |
 | Logo na aba e na tela inicial do iPhone | pronta (`npm run icons`) |
 | Publicação | no ar, versão 1.1.0 |
 | Deploy automático a cada push | ligado: todo push no `main` vai direto para produção |
@@ -52,6 +53,8 @@ Se o domínio mudar, atualize também a URL de callback: ela precisa ser igual �
 - **Um quadrado por dia.** Toda função `picture(w, h)` devolve exatamente um quadrado por dia do ano, inclusive em ano bissexto. Os testes cobram isso.
 - **Nada de gráfico decorativo.** Se parece um gráfico, mostra dados reais.
 - **Frase do arquétipo sem "você",** porque o card é lido por outras pessoas.
+- **Conquistas.** Limites em `src/lib/stats/achievements.ts`; nomes, cores e ícones em `src/story/badges.ts`. O primeiro nível é baixo de propósito, e as únicas têm lugar reservado, para não premiar só volume. O nível é um quadrado de 1×1 a 4×4. No card, os ícones usam a cor do texto.
+- **Conquistas e repositórios privados.** O GitHub só informa a contagem por dia, então commits, pull requests, revisões, issues, repositórios e linguagens contam só o que é público. A tela avisa.
 - **Slides sem dados somem,** e quem teve um ano parado recebe textos gentis, não zeros.
 - **Janeiro** ainda mostra o ano anterior (`src/lib/retro.ts`).
 - **Marca.** O nome é "GitHub Wrapped", escolhido em 24/12/2026. Sem logo do Spotify nem do GitHub, e com o aviso de projeto independente na página inicial.

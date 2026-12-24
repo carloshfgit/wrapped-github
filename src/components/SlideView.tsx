@@ -93,6 +93,12 @@ export function SlideView({ slide, engine, stage, announce, reduced, finale }: P
                   <span className="shrink-0 text-[14px]">{label.detail}</span>
                 </span>
               )}
+              {label.kind === "badge" && (
+                <span className="block" style={{ width: label.width }}>
+                  <span className="block truncate text-[16px] leading-tight font-extrabold">{label.text}</span>
+                  <span className="block truncate text-[14px] leading-tight">{label.detail}</span>
+                </span>
+              )}
               {label.kind === "stat" && (
                 <>
                   <span className="display block text-[clamp(2.2rem,15cqw,4.6rem)]">{label.text}</span>

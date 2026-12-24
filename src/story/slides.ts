@@ -1,6 +1,8 @@
 import type { YearStats } from "@/lib/stats/types";
 import * as f from "./format";
+import { BADGES, nearMiss, topAchievements } from "./badges";
 import {
+  badgesPicture,
   barsPicture,
   branchesPicture,
   identiconPicture,
@@ -207,6 +209,27 @@ export function buildSlides(stats: YearStats): Slide[] {
           branches.map((b) => ({ text: f.number(b.count), detail: b.count === 1 ? b.one : b.many, color: b.color })),
           PAPER,
         ),
+    });
+  }
+
+  const shelf = topAchievements(stats.achievements);
+  if (shelf.length > 0) {
+    const all = stats.achievements.length;
+    const items = shelf.map((a) => ({ ...BADGES[a.id], detail: BADGES[a.id].detail(a.value), level: a.level }));
+    const body: string[] = [];
+    if (shelf.some((a) => a.level !== null)) body.push("O quadrado é o nível, de 1 a 4.");
+    // O GitHub só informa quantas contribuições privadas houve por dia, sem dizer o que foram.
+    if (stats.restricted > 0) body.push("Dos repositórios privados, só os dias entram na conta.");
+    const miss = nearMiss(stats.achievements);
+    if (miss) body.push(miss);
+    slides.push({
+      id: "conquistas",
+      background: "#cbb8ff",
+      ink: INK,
+      title: `Você ganhou ${f.plural(all, "conquista", "conquistas")}`,
+      description: f.list(items.map((i) => `${i.name}${i.level ? `, nível ${i.level} de 4` : ""}: ${i.detail}`)),
+      body,
+      picture: (w, h) => badgesPicture(w, h, n, items, "#9a83dc"),
     });
   }
 

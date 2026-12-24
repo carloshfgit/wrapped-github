@@ -1,4 +1,5 @@
 import type { ContributionLevel, RawYear } from "@/lib/github/types";
+import { findAchievements } from "./achievements";
 import { pickArchetype } from "./archetype";
 import type { DayStat, YearStats } from "./types";
 
@@ -109,11 +110,12 @@ export function computeStats(raw: RawYear, { timeZone, now }: ComputeOptions): Y
 
   const popular = c.popularPullRequestContribution?.pullRequest;
 
-  const stats: Omit<YearStats, "archetype"> = {
+  const stats: Omit<YearStats, "archetype" | "achievements"> = {
     year: raw.year,
     user: { login: user.login, name: user.name?.trim() || user.login, avatarUrl: user.avatarUrl || null },
     days,
     total: c.contributionCalendar.totalContributions,
+    commits: c.totalCommitContributions,
     restricted: c.restrictedContributionsCount,
     activeDays: active.length,
     bestDay: active.reduce<DayStat | null>((best, d) => (d.count > (best?.count ?? 0) ? d : best), null),
@@ -145,5 +147,5 @@ export function computeStats(raw: RawYear, { timeZone, now }: ComputeOptions): Y
         : null,
   };
 
-  return { ...stats, archetype: pickArchetype(stats) };
+  return { ...stats, archetype: pickArchetype(stats), achievements: findAchievements(stats) };
 }

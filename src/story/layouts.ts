@@ -15,7 +15,9 @@ export interface Label {
   text: string;
   detail?: string;
   /** "row" ocupa a largura toda, com o detalhe à direita; "stat" é um número grande. */
-  kind: "center" | "row" | "stat";
+  kind: "center" | "row" | "stat" | "badge";
+  /** Largura máxima, em "badge". */
+  width?: number;
   strong?: boolean;
 }
 
@@ -337,4 +339,45 @@ export function spritePicture(w: number, h: number, n: number, sprite: Sprite): 
   const unit = Math.min(w, h) / 16;
   const cells = bitmap(sprite.rows, unit, 1, (w - unit * 16) / 2, (h - unit * 16) / 2, (ch) => sprite.colors[ch] ?? sprite.ink);
   return { cells: fill(cells, n, w / 2, h / 2), labels: [] };
+}
+
+/** Uma estante de insígnias: o ícone e, ao lado, um quadrado de 1×1 a 4×4 com o nível. */
+export function badgesPicture(
+  w: number,
+  h: number,
+  n: number,
+  items: { name: string; detail: string; icon: string[]; color: string; level: number | null }[],
+  ghost: string,
+): Picture {
+  const columns = items.length > 3 ? 2 : 1;
+  const rows = Math.ceil(items.length / columns);
+  const gutter = 14;
+  const footer = 44;
+  const width = (w - gutter * (columns - 1)) / columns;
+  const height = Math.min(h / rows, columns === 1 ? 240 : 190);
+  const top = (h - height * rows) / 2;
+  // O ícone mais largo tem 9 quadrados; depois vêm um espaço e os 4 do nível.
+  const step = Math.min(width / 14, (height - footer - 12) / 7);
+  const cells: Cell[] = [];
+  const labels: Label[] = [];
+  items.forEach((item, i) => {
+    const left = (i % columns) * (width + gutter);
+    const y = top + Math.floor(i / columns) * height + 6;
+    cells.push(...bitmap(item.icon, step, 1, left, y, () => item.color));
+    if (item.level !== null) {
+      const x = left + (item.icon[0]!.length + 1) * step;
+      for (let slot = 0; slot < 16; slot++) {
+        const [column, up] = [slot % 4, Math.floor(slot / 4)];
+        const on = column < item.level && up < item.level;
+        cells.push({
+          x: x + (column + 0.5) * step,
+          y: y + (6.5 - up) * step,
+          size: step * (on ? 0.9 : 0.3),
+          color: on ? item.color : ghost,
+        });
+      }
+    }
+    labels.push({ x: left, y: y + 7 * step + footer / 2, text: item.name, detail: item.detail, kind: "badge", width });
+  });
+  return { cells: fill(cells, n, w / 2, h / 2), labels };
 }
